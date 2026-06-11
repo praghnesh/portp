@@ -159,9 +159,19 @@ const generateLanyardBack = () => {
 };
 
 
-export default function ContactSection() {
+export default function ContactSection({ isArrived }) {
+  if (!isArrived) return null;
+
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [isMobile, setIsMobile] = useState(false);
+  const [interactionsEnabled, setInteractionsEnabled] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setInteractionsEnabled(true);
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
@@ -191,6 +201,35 @@ export default function ContactSection() {
   const cardFront = useMemo(() => generateLanyardFront(), []);
   const cardBack = useMemo(() => generateLanyardBack(), []);
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.25,
+        delayChildren: 0.15
+      }
+    }
+  };
+
+  const lanyardVariants = {
+    hidden: { opacity: 0, scale: 0.85 },
+    visible: { 
+      opacity: 1, 
+      scale: 1,
+      transition: { duration: 0.7, ease: 'easeOut' }
+    }
+  };
+
+  const formVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: { duration: 0.8, ease: 'easeOut' }
+    }
+  };
+
   return (
     <section
       id="contact"
@@ -206,7 +245,10 @@ export default function ContactSection() {
         boxSizing: 'border-box'
       }}
     >
-      <div
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
         className="container"
         style={{
           width: '100%',
@@ -215,11 +257,13 @@ export default function ContactSection() {
           display: 'grid',
           gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(320px, 1fr))',
           gap: isMobile ? '24px' : '40px',
-          alignItems: 'center'
+          alignItems: 'center',
+          pointerEvents: interactionsEnabled ? 'auto' : 'none'
         }}
       >
         {/* Left Side: 3D Lanyard dangling ID badge */}
-        <div
+        <motion.div
+          variants={lanyardVariants}
           className="lanyard-container"
           style={{
             height: isMobile ? 'min(440px, 55vh)' : 'min(550px, 70vh)',
@@ -264,10 +308,11 @@ export default function ContactSection() {
             imageFit="cover"
             lanyardWidth={0.8}
           />
-        </div>
+        </motion.div>
 
         {/* Right Side: Contact Details & Form */}
-        <div
+        <motion.div
+          variants={formVariants}
           className="glass"
           style={{
             padding: isMobile ? '24px 20px' : '36px',
@@ -428,11 +473,12 @@ export default function ContactSection() {
               <MessageSquare size={16} /> WhatsApp Live <ArrowUpRight size={12} style={{ opacity: 0.6 }} />
             </a>
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }
+
 
 // Styling Constants
 const inputStyle = {

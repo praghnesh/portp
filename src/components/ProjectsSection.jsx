@@ -203,10 +203,20 @@ const PROJECTS_LIST = [
   }
 ];
 
-export default function ProjectsSection() {
+export default function ProjectsSection({ isArrived }) {
+  if (!isArrived) return null;
+
   const [selectedProject, setSelectedProject] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
   const [screenW, setScreenW] = useState(window.innerWidth);
+  const [interactionsEnabled, setInteractionsEnabled] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setInteractionsEnabled(true);
+    }, 2200);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const handleResize = () => {
@@ -243,6 +253,23 @@ export default function ProjectsSection() {
     window.open(`https://wa.me/918247818568?text=${text}`, '_blank');
   };
 
+  const titleVariants = {
+    hidden: { opacity: 0, y: -20 },
+    visible: { 
+      opacity: 1, 
+      y: 0, 
+      transition: { duration: 0.6, ease: 'easeOut' } 
+    }
+  };
+
+  const subtitleVariants = {
+    hidden: { opacity: 0 },
+    visible: { 
+      opacity: 1, 
+      transition: { duration: 0.6, delay: 0.25, ease: 'easeOut' } 
+    }
+  };
+
   return (
     <div
       style={{
@@ -269,7 +296,10 @@ export default function ProjectsSection() {
           boxSizing: 'border-box'
         }}
       >
-        <h2
+        <motion.h2
+          variants={titleVariants}
+          initial="hidden"
+          animate="visible"
           style={{
             fontSize: isMobile ? 'clamp(1.1rem, 5vw, 1.6rem)' : 'clamp(1.6rem, 3.5vw, 2.8rem)',
             fontWeight: 800,
@@ -280,9 +310,12 @@ export default function ProjectsSection() {
           }}
         >
           Project <span className="cyan-purple-gradient">Universe</span>
-        </h2>
+        </motion.h2>
         {!isMobile && (
-          <p
+          <motion.p
+            variants={subtitleVariants}
+            initial="hidden"
+            animate="visible"
             style={{
               color: 'var(--text-secondary)',
               fontSize: 'clamp(0.8rem, 1.8vw, 0.95rem)',
@@ -292,12 +325,17 @@ export default function ProjectsSection() {
             }}
           >
             Drag the dome to spin the gallery. Tap any tile to view project specs.
-          </p>
+          </motion.p>
         )}
         {isMobile && (
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.72rem', lineHeight: 1.3, opacity: 0.8 }}>
+          <motion.p
+            variants={subtitleVariants}
+            initial="hidden"
+            animate="visible"
+            style={{ color: 'var(--text-secondary)', fontSize: '0.72rem', lineHeight: 1.3, opacity: 0.8 }}
+          >
             Drag to spin · Tap a tile to open
-          </p>
+          </motion.p>
         )}
       </div>
 
@@ -309,7 +347,8 @@ export default function ProjectsSection() {
           position: 'absolute',
           top: 0,
           left: 0,
-          zIndex: 12
+          zIndex: 12,
+          pointerEvents: interactionsEnabled ? 'auto' : 'none'
         }}
       >
         <DomeGallery
@@ -329,7 +368,10 @@ export default function ProjectsSection() {
 
       {/* Mobile Section Navigation Arrows */}
       {isMobile && (
-        <div
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.8 }}
           style={{
             position: 'absolute',
             bottom: '28px',
@@ -408,7 +450,7 @@ export default function ProjectsSection() {
           >
             Contact →
           </button>
-        </div>
+        </motion.div>
       )}
 
       {/* Glassmorphic Project Details Modal */}
@@ -466,10 +508,6 @@ export default function ProjectsSection() {
               {/* Close button */}
               <button
                 onClick={() => setSelectedProject(null)}
-                onTouchStart={(e) => {
-                  e.stopPropagation();
-                  setSelectedProject(null);
-                }}
                 style={{
                   position: 'absolute',
                   top: '20px',

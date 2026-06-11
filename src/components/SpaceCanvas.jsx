@@ -1119,11 +1119,17 @@ function CinematicCameraRig({
   isIntroActive,
   explosionTimeRef,
   orbitTimeRef,
-  expProgressRef
+  expProgressRef,
+  onProfileArrivalChange,
+  onProjectsArrivalChange,
+  onContactArrivalChange
 }) {
   const { camera } = useThree();
   const prevProgress = useRef(0);
   const currentLookAt = useRef(new THREE.Vector3(0, 0.55, 10.8));
+  const lastArrivedRef = useRef(false);
+  const lastProjectsArrivedRef = useRef(false);
+  const lastContactArrivedRef = useRef(false);
   // Mobile gets camera closer to each planet for full-screen feel
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
   const mobileZ = isMobile ? 5 : 0; // push camera 5 units closer on mobile
@@ -1261,6 +1267,42 @@ function CinematicCameraRig({
 
     currentLookAt.current.lerp(tempLookTarget, 0.045);
     camera.lookAt(currentLookAt.current);
+
+    // Profile planet arrival check
+    const p0Vec = new THREE.Vector3(0, 0.2, isMobile ? 9.5 : 11.5);
+    const distanceToP0 = camera.position.distanceTo(p0Vec);
+    const arrived = !isIntroActive && (scrollProgress < 0.18) && (distanceToP0 < 0.08);
+
+    if (arrived !== lastArrivedRef.current) {
+      lastArrivedRef.current = arrived;
+      if (onProfileArrivalChange) {
+        onProfileArrivalChange(arrived);
+      }
+    }
+
+    // Projects planet arrival check
+    const p2Vec = new THREE.Vector3(3, -0.2, isMobile ? -72.5 : -74.0);
+    const distanceToP2 = camera.position.distanceTo(p2Vec);
+    const projectsArrived = !isIntroActive && (scrollProgress >= 0.55 && scrollProgress < 0.70) && (distanceToP2 < 0.08);
+
+    if (projectsArrived !== lastProjectsArrivedRef.current) {
+      lastProjectsArrivedRef.current = projectsArrived;
+      if (onProjectsArrivalChange) {
+        onProjectsArrivalChange(projectsArrived);
+      }
+    }
+
+    // Contact planet arrival check
+    const p3Vec = new THREE.Vector3(-1, 0.8, isMobile ? -117.5 : -119.0);
+    const distanceToP3 = camera.position.distanceTo(p3Vec);
+    const contactArrived = !isIntroActive && (scrollProgress >= 0.80) && (distanceToP3 < 0.08);
+
+    if (contactArrived !== lastContactArrivedRef.current) {
+      lastContactArrivedRef.current = contactArrived;
+      if (onContactArrivalChange) {
+        onContactArrivalChange(contactArrived);
+      }
+    }
   });
 
   return null;
@@ -1385,7 +1427,10 @@ export default function SpaceCanvas({
   selectedSkill = null,
   onSelectSkill,
   isIntroActive = false,
-  skillsList = []
+  skillsList = [],
+  onProfileArrivalChange,
+  onProjectsArrivalChange,
+  onContactArrivalChange
 }) {
   const [scrollSpeed, setScrollSpeed] = useState(0);
   const [dprValue, setDprValue] = useState(2);
@@ -1564,6 +1609,9 @@ export default function SpaceCanvas({
           explosionTimeRef={explosionTimeRef}
           orbitTimeRef={orbitTimeRef}
           expProgressRef={expProgressRef}
+          onProfileArrivalChange={onProfileArrivalChange}
+          onProjectsArrivalChange={onProjectsArrivalChange}
+          onContactArrivalChange={onContactArrivalChange}
         />
       </Canvas>
     </div>

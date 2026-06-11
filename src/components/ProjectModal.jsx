@@ -190,10 +190,6 @@ export default function ProjectModal({ project, onClose }) {
         {/* Close Button */}
         <button
           onClick={onClose}
-          onTouchStart={(e) => {
-            e.stopPropagation();
-            onClose();
-          }}
           style={{
             position: 'absolute',
             top: '20px',
@@ -332,10 +328,6 @@ export default function ProjectModal({ project, onClose }) {
           >
             <button
               onClick={onClose}
-              onTouchStart={(e) => {
-                e.stopPropagation();
-                onClose();
-              }}
               className="btn-secondary"
               style={{ padding: '12px 24px', borderRadius: '10px' }}
             >

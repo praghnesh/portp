@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useCallback } from 'react';
 import { useGesture } from '@use-gesture/react';
+import { motion } from 'framer-motion';
 import './DomeGallery.css';
 
 const DEFAULT_IMAGES = [
@@ -681,16 +682,23 @@ export default function DomeGallery({
                   ['--item-size-y']: it.sizeY
                 }}
               >
-                <div
+                <motion.div
                   className="item__image"
                   role="button"
                   tabIndex={0}
                   aria-label={it.alt || 'Open image'}
                   onClick={(e) => onTileClick(e, it)}
                   onPointerUp={(e) => onTilePointerUp(e, it)}
+                  initial={{ opacity: 0, scale: 0.3 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{
+                    duration: 0.6,
+                    delay: 0.6 + (it.x + 37) * 0.012 + (it.y + 4) * 0.015,
+                    ease: 'easeOut'
+                  }}
                 >
                   <img src={it.src} draggable={false} alt={it.alt} />
-                </div>
+                </motion.div>
               </div>
             ))}
           </div>

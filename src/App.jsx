@@ -35,6 +35,9 @@ export default function App() {
   const [selectedSkill, setSelectedSkill] = useState(null);
   const [muted, setMuted] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [isProfileArrived, setIsProfileArrived] = useState(false);
+  const [isProjectsArrived, setIsProjectsArrived] = useState(false);
+  const [isContactArrived, setIsContactArrived] = useState(false);
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
@@ -140,6 +143,11 @@ export default function App() {
     soundManager.playClick();
   };
 
+  const isProfileActive = scrollProgress < 0.18;
+  const isSkillsActive = scrollProgress >= 0.31 && scrollProgress < 0.44;
+  const isProjectsActive = scrollProgress >= 0.56 && scrollProgress < 0.69;
+  const isContactActive = scrollProgress >= 0.81;
+
   return (
     <>
       <MouseFollower />
@@ -153,6 +161,9 @@ export default function App() {
         onSelectSkill={handleSelectSkill}
         isIntroActive={isLoading}
         skillsList={SKILLS_LIST}
+        onProfileArrivalChange={setIsProfileArrived}
+        onProjectsArrivalChange={setIsProjectsArrived}
+        onContactArrivalChange={setIsContactArrived}
       />
 
       {/* Loader */}
@@ -196,7 +207,7 @@ export default function App() {
             left: 0,
             width: '100vw',
             height: '100vh',
-            pointerEvents: (activePlanet === 1 && !selectedSkill) ? 'none' : 'auto',
+            pointerEvents: (isSkillsActive && !selectedSkill) ? 'none' : 'auto',
             zIndex: 10,
             overflow: 'hidden'
           }}
@@ -205,8 +216,8 @@ export default function App() {
           <div
             className="hud-panel"
             style={{
-              opacity: activePlanet === 0 ? 1 : 0,
-              pointerEvents: activePlanet === 0 ? 'auto' : 'none',
+              opacity: isProfileArrived ? 1 : 0,
+              pointerEvents: isProfileArrived ? 'auto' : 'none',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -218,15 +229,15 @@ export default function App() {
               transition: 'opacity 0.6s ease'
             }}
           >
-            <IntroSection />
+            <IntroSection isArrived={isProfileArrived} />
           </div>
 
           {/* Section 2: Skills panel */}
           <div
             className="hud-panel scroll-overlay"
             style={{
-              opacity: activePlanet === 1 ? 1 : 0,
-              pointerEvents: selectedSkill ? 'auto' : 'none',
+              opacity: isSkillsActive ? 1 : 0,
+              pointerEvents: (selectedSkill && isSkillsActive) ? 'auto' : 'none',
               width: '100%',
               height: '100%',
               position: 'absolute',
@@ -247,8 +258,8 @@ export default function App() {
           <div
             className="hud-panel scroll-overlay"
             style={{
-              opacity: activePlanet === 2 ? 1 : 0,
-              pointerEvents: activePlanet === 2 ? 'auto' : 'none',
+              opacity: isProjectsArrived ? 1 : 0,
+              pointerEvents: isProjectsArrived ? 'auto' : 'none',
               width: '100%',
               height: '100%',
               position: 'absolute',
@@ -258,15 +269,15 @@ export default function App() {
               overflowY: 'auto'
             }}
           >
-            <ProjectsSection />
+            <ProjectsSection isArrived={isProjectsArrived} />
           </div>
 
           {/* Section 4: Contact panel */}
           <div
             className="hud-panel scroll-overlay"
             style={{
-              opacity: activePlanet === 3 ? 1 : 0,
-              pointerEvents: activePlanet === 3 ? 'auto' : 'none',
+              opacity: isContactArrived ? 1 : 0,
+              pointerEvents: isContactArrived ? 'auto' : 'none',
               width: '100%',
               height: '100%',
               position: 'absolute',
@@ -276,7 +287,7 @@ export default function App() {
               overflowY: 'auto'
             }}
           >
-            <ContactSection />
+            <ContactSection isArrived={isContactArrived} />
           </div>
         </div>
       )}

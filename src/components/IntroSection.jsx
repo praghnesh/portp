@@ -1,17 +1,30 @@
 import { motion } from 'framer-motion';
-import { Sparkles, Compass } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 const ROLES = ["AI/ML Engineer", "Frontend Developer", "Software Developer"];
 
-export default function IntroSection() {
+export default function IntroSection({ isArrived }) {
+  if (!isArrived) return null;
+
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
   const [typingSpeed, setTypingSpeed] = useState(100);
+  const [startTypewriter, setStartTypewriter] = useState(false);
+
+  // Delay typewriter until its stagger entrance is ready
+  useEffect(() => {
+    const startTimer = setTimeout(() => {
+      setStartTypewriter(true);
+    }, 750);
+    return () => clearTimeout(startTimer);
+  }, []);
 
   // Typewriter Loop Logic
   useEffect(() => {
+    if (!startTypewriter) return;
+
     let timer;
     const currentFullText = ROLES[roleIndex];
 
@@ -41,18 +54,53 @@ export default function IntroSection() {
     }
 
     return () => clearTimeout(timer);
-  }, [displayText, isDeleting, roleIndex, typingSpeed]);
+  }, [displayText, isDeleting, roleIndex, typingSpeed, startTypewriter]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: { 
       opacity: 1,
-      transition: { staggerChildren: 0.15, delayChildren: 0.5 }
+      transition: { staggerChildren: 0.2, delayChildren: 0.15 }
     }
   };
 
-  const itemVariants = {
+  const badgeVariants = {
+    hidden: { opacity: 0, scale: 0.8 },
+    visible: { 
+      opacity: 1, 
+      scale: 1,
+      transition: { duration: 0.5, ease: 'easeOut' }
+    }
+  };
+
+  const silhouetteVariants = {
+    hidden: { opacity: 0, scale: 0.85 },
+    visible: { 
+      opacity: 1, 
+      scale: 1,
+      transition: { duration: 0.7, ease: 'easeOut' }
+    }
+  };
+
+  const nameVariants = {
     hidden: { opacity: 0, y: 30 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: { duration: 0.8, ease: 'easeOut' }
+    }
+  };
+
+  const titleVariants = {
+    hidden: { opacity: 0 },
+    visible: { 
+      opacity: 1,
+      transition: { duration: 0.5, ease: 'easeOut' }
+    }
+  };
+
+  const descriptionVariants = {
+    hidden: { opacity: 0, y: 20 },
     visible: { 
       opacity: 1, 
       y: 0,
@@ -77,8 +125,7 @@ export default function IntroSection() {
       <motion.div
         variants={containerVariants}
         initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
+        animate="visible"
         style={{
           display: 'flex',
           flexDirection: 'column',
@@ -89,7 +136,7 @@ export default function IntroSection() {
       >
         {/* Animated Badge */}
         <motion.div
-          variants={itemVariants}
+          variants={badgeVariants}
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -108,7 +155,7 @@ export default function IntroSection() {
 
         {/* Holographic Silhouette Box */}
         <motion.div
-          variants={itemVariants}
+          variants={silhouetteVariants}
           style={{
             position: 'relative',
             width: 'clamp(120px, 25vw, 180px)',
@@ -151,49 +198,53 @@ export default function IntroSection() {
         </motion.div>
 
         {/* Name Title card */}
-        <motion.div variants={itemVariants}>
-          <h1
+        <motion.h1
+          variants={nameVariants}
+          style={{
+            fontSize: 'clamp(2.5rem, 5.5vw, 4rem)',
+            lineHeight: 1.1,
+            fontWeight: 800,
+            fontFamily: 'var(--font-heading)',
+            letterSpacing: '-0.03em',
+            marginBottom: '12px',
+          }}
+        >
+          Kavuloori Sai <span className="cyan-purple-gradient">Praghnesh</span> Kumar
+        </motion.h1>
+        
+        {/* Premium Typewriter Role Subheading */}
+        <motion.div
+          variants={titleVariants}
+          style={{ height: '32px', display: 'flex', justifyContent: 'center', alignItems: 'center', marginBottom: '16px' }}
+        >
+          <span 
             style={{
-              fontSize: 'clamp(2.5rem, 5.5vw, 4rem)',
-              lineHeight: 1.1,
-              fontWeight: 800,
-              fontFamily: 'var(--font-heading)',
-              letterSpacing: '-0.03em',
-              marginBottom: '12px',
+              fontSize: 'clamp(1.1rem, 2.5vw, 1.5rem)',
+              color: '#38bdf8',
+              fontWeight: 600,
+              fontFamily: 'monospace',
+              letterSpacing: '0.05em',
+              textShadow: '0 0 8px rgba(56,189,248,0.4)',
             }}
           >
-            Kavuloori Sai <span className="cyan-purple-gradient">Praghnesh</span> Kumar
-          </h1>
-          
-          {/* Premium Typewriter Role Subheading */}
-          <div style={{ height: '32px', display: 'flex', justifyContent: 'center', alignItems: 'center', marginBottom: '16px' }}>
-            <span 
-              style={{
-                fontSize: 'clamp(1.1rem, 2.5vw, 1.5rem)',
-                color: '#38bdf8',
-                fontWeight: 600,
-                fontFamily: 'monospace',
-                letterSpacing: '0.05em',
-                textShadow: '0 0 8px rgba(56,189,248,0.4)',
-              }}
-            >
-              {displayText}
-              <span className="typewriter-cursor">|</span>
-            </span>
-          </div>
-
-          <p
-            style={{
-              fontSize: '1rem',
-              color: 'var(--text-secondary)',
-              lineHeight: 1.6,
-              maxWidth: '650px',
-              margin: '0 auto',
-            }}
-          >
-            Creative developer crafting high-performance 3D vector universes. I bridge WebGL coordinates, neural networks, and scalable database microservices.
-          </p>
+            {displayText}
+            {startTypewriter && <span className="typewriter-cursor">|</span>}
+          </span>
         </motion.div>
+
+        {/* Description paragraph */}
+        <motion.p
+          variants={descriptionVariants}
+          style={{
+            fontSize: '1rem',
+            color: 'var(--text-secondary)',
+            lineHeight: 1.6,
+            maxWidth: '650px',
+            margin: '0 auto',
+          }}
+        >
+          Creative developer crafting high-performance 3D vector universes. I bridge WebGL coordinates, neural networks, and scalable database microservices.
+        </motion.p>
       </motion.div>
 
       <style>{`

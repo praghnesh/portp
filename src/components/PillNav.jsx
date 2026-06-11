@@ -22,6 +22,7 @@ export default function PillNav({
 }) {
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [isSmall, setIsSmall] = useState(false);
   const containerRef = useRef(null);
   const pillRef = useRef(null);
   const linkRefs = useRef([]);
@@ -29,18 +30,18 @@ export default function PillNav({
   // Detect screen size for responsive margins
   useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
+      const width = window.innerWidth;
+      setIsMobile(width < 768);
+      setIsSmall(width < 480);
     };
     handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const isSmall = typeof window !== 'undefined' && window.innerWidth < 480;
-
   // Adjust active index or hovered index updates — use rAF so offsetLeft/Width are read after paint
   useEffect(() => {
-    const raf = requestAnimationFrame(() => {
+    const updatePill = () => {
       const targetIndex = hoveredIndex !== null ? hoveredIndex : activeIndex;
       const activeLink = linkRefs.current[targetIndex];
 
@@ -55,9 +56,24 @@ export default function PillNav({
           overwrite: "auto"
         });
       }
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [activeIndex, hoveredIndex, ease]);
+    };
+
+    // Run initial update via rAF to ensure layout is computed
+    const raf = requestAnimationFrame(updatePill);
+
+    // Run update on window resize to react instantly to layout shifts
+    window.addEventListener('resize', updatePill);
+
+    // Run update when custom fonts are fully loaded to prevent font-swapping offset discrepancies
+    if (typeof document !== 'undefined' && document.fonts) {
+      document.fonts.ready.then(updatePill);
+    }
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', updatePill);
+    };
+  }, [activeIndex, hoveredIndex, ease, isMobile, isSmall]);
 
   // Initial load animation for links
   useEffect(() => {
@@ -127,11 +143,11 @@ export default function PillNav({
         style={{
           maxWidth: '1200px',
           margin: '0 auto',
-          padding: isMobile ? '8px 8px' : '12px 24px',
+          padding: isSmall ? '8px 4px' : isMobile ? '8px 8px' : '12px 24px',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          height: isMobile ? '52px' : '64px',
+          height: isSmall ? '46px' : isMobile ? '52px' : '64px',
           boxSizing: 'border-box'
         }}
       >
@@ -151,7 +167,7 @@ export default function PillNav({
               src={logo} 
               alt={logoAlt} 
               style={{ 
-                height: isMobile ? '22px' : '34px', 
+                height: isSmall ? '18px' : isMobile ? '22px' : '34px', 
                 width: 'auto',
                 display: 'block'
               }} 
@@ -159,7 +175,7 @@ export default function PillNav({
           ) : (
             <span
               style={{
-                fontSize: isMobile ? '0.95rem' : '1.35rem',
+                fontSize: isSmall ? '0.85rem' : isMobile ? '0.95rem' : '1.35rem',
                 fontWeight: 800,
                 fontFamily: 'var(--font-heading)',
                 background: 'linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%)',
@@ -184,7 +200,7 @@ export default function PillNav({
             border: isLight ? '1px solid rgba(0, 0, 0, 0.05)' : '1px solid rgba(255, 255, 255, 0.05)',
             padding: '4px',
             borderRadius: '30px',
-            gap: isMobile ? '1px' : '4px',
+            gap: isSmall ? '0px' : isMobile ? '1px' : '4px',
           }}
         >
           {/* Animated Background Pill */}
@@ -220,10 +236,10 @@ export default function PillNav({
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  padding: isMobile ? '8px 10px' : '8px 20px',
-                  minHeight: isMobile ? '36px' : 'auto',
+                  padding: isSmall ? '6px 8px' : isMobile ? '8px 10px' : '8px 20px',
+                  minHeight: isSmall ? '30px' : isMobile ? '36px' : 'auto',
                   borderRadius: '26px',
-                  fontSize: isMobile ? '0.72rem' : '0.9rem',
+                  fontSize: isSmall ? '0.66rem' : isMobile ? '0.72rem' : '0.9rem',
                   fontWeight: 600,
                   textDecoration: 'none',
                   fontFamily: 'monospace',
@@ -258,8 +274,8 @@ export default function PillNav({
               alignItems: 'center',
               justifyContent: 'center',
               transition: 'all 0.2s ease',
-              width: isMobile ? '30px' : '38px',
-              height: isMobile ? '30px' : '38px',
+              width: isSmall ? '26px' : isMobile ? '30px' : '38px',
+              height: isSmall ? '26px' : isMobile ? '30px' : '38px',
             }}
             onMouseEnter={(e) => {
               if (isMobile) return;
@@ -274,7 +290,7 @@ export default function PillNav({
               e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
             }}
           >
-            {muted ? <VolumeX size={isMobile ? 12 : 16} /> : <Volume2 size={isMobile ? 12 : 16} />}
+            {muted ? <VolumeX size={isSmall ? 10 : isMobile ? 12 : 16} /> : <Volume2 size={isSmall ? 10 : isMobile ? 12 : 16} />}
           </button>
         </div>
       </div>

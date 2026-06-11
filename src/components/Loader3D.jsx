@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 export default function Loader3D({ onComplete }) {
   const [percent, setPercent] = useState(0);
   const [logs, setLogs] = useState([]);
+  const [isMobile, setIsMobile] = useState(false);
   const containerRef = useRef(null);
   const titleRef = useRef(null);
   const subtitleRef = useRef(null);
@@ -23,6 +24,8 @@ export default function Loader3D({ onComplete }) {
   ];
 
   useEffect(() => {
+    setIsMobile(window.innerWidth < 768);
+
     // 1. Percentage Counter
     const duration = 7500; // 7.5 seconds loader
     const intervalTime = 30;
@@ -130,15 +133,15 @@ export default function Loader3D({ onComplete }) {
             whiteSpace: 'nowrap'
           }}
         >
-          Kavuloori Sai Praghnesh Kumar
+          {isMobile ? "Praghnesh" : "Kavuloori Sai Praghnesh Kumar"}
         </h1>
         <p
           ref={subtitleRef}
           style={{
-            fontSize: '0.85rem',
+            fontSize: isMobile ? '0.95rem' : '0.85rem',
             fontWeight: 500,
             textTransform: 'uppercase',
-            letterSpacing: '0.6em',
+            letterSpacing: isMobile ? '0.4em' : '0.6em',
             color: '#38bdf8',
             textShadow: '0 0 8px rgba(56,189,248,0.3)',
             margin: '0 auto',
@@ -146,7 +149,7 @@ export default function Loader3D({ onComplete }) {
             lineHeight: 1.8
           }}
         >
-          AI/ML Engineer &bull; Creative Developer
+          {isMobile ? "Developer" : "Jr. AI/ML Engineer • Creative Developer"}
         </p>
       </div>
 

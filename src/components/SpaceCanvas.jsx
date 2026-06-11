@@ -575,8 +575,8 @@ function SkillNodeStar({ skill, index, orbitTimeRef, expProgressRef, exploded, o
   const emblemRef = useRef();
   // Detect mobile once at mount
   const isMobileRef = useRef(typeof window !== 'undefined' && window.innerWidth < 768);
-  const sizeMul = isMobileRef.current ? 3.5 : 1.0;   // nodes scaled down slightly to 3.5× on mobile
-  const orbitMul = isMobileRef.current ? 1.85 : 1.0;  // slightly tighter orbit on mobile
+  const sizeMul = isMobileRef.current ? 1.6 : 1.0;   // nodes scaled on mobile to be easily tappable
+  const orbitMul = isMobileRef.current ? 1.05 : 1.0;  // matching mobile viewport constraints
 
   // Generate procedural texture logo
   const skillTexture = useMemo(() => createSkillNodeTexture(skill.name, skill.color), [skill.name, skill.color]);
@@ -778,8 +778,10 @@ function SkillsPlanetExploding({
   // Draw tilted elliptical path points
   const orbitPoints = useMemo(() => {
     const pts = [];
-    const radX = 5.2;
-    const radZ = 4.2;
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    const orbitMul = isMobile ? 1.05 : 1.0;
+    const radX = 5.2 * orbitMul;
+    const radZ = 4.2 * orbitMul;
     const tilt = -8 * Math.PI / 180;
     for (let i = 0; i <= 64; i++) {
       const angle = (i / 64) * Math.PI * 2;
@@ -1215,8 +1217,9 @@ function CinematicCameraRig({
     if (selectedSkill && expProgressRef.current > 0.8) {
       const idx = selectedSkill.orbitIndex;
       const angle = orbitTimeRef.current + idx * (Math.PI * 2 / 6);
-      const radX = 5.2;
-      const radZ = 4.2;
+      const rigOrbitMul = isMobile ? 1.05 : 1.0;
+      const radX = 5.2 * rigOrbitMul;
+      const radZ = 4.2 * rigOrbitMul;
       const tilt = -8 * Math.PI / 180;
 
       const xLocal = radX * Math.cos(angle);

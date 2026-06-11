@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
-const ROLES = ["AI/ML Engineer", "Frontend Developer", "Software Developer"];
+const ROLES = ["Jr. AI/ML Engineer", "Frontend Developer", "Jr. FastAPI Backend"];
 
 export default function IntroSection({ isArrived }) {
   if (!isArrived) return null;
@@ -215,21 +215,45 @@ export default function IntroSection({ isArrived }) {
         {/* Premium Typewriter Role Subheading */}
         <motion.div
           variants={titleVariants}
-          style={{ height: '32px', display: 'flex', justifyContent: 'center', alignItems: 'center', marginBottom: '16px' }}
+          style={{ 
+            display: 'flex', 
+            flexDirection: 'column', 
+            justifyContent: 'center', 
+            alignItems: 'center', 
+            marginBottom: '16px',
+            minHeight: '60px' // Prevent layout shift when "(using AI)" is displayed
+          }}
         >
-          <span 
-            style={{
-              fontSize: 'clamp(1.1rem, 2.5vw, 1.5rem)',
-              color: '#38bdf8',
-              fontWeight: 600,
-              fontFamily: 'monospace',
-              letterSpacing: '0.05em',
-              textShadow: '0 0 8px rgba(56,189,248,0.4)',
-            }}
-          >
-            {displayText}
-            {startTypewriter && <span className="typewriter-cursor">|</span>}
-          </span>
+          <div style={{ height: '32px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+            <span 
+              style={{
+                fontSize: 'clamp(1.1rem, 2.5vw, 1.5rem)',
+                color: '#38bdf8',
+                fontWeight: 600,
+                fontFamily: 'monospace',
+                letterSpacing: '0.05em',
+                textShadow: '0 0 8px rgba(56,189,248,0.4)',
+              }}
+            >
+              {displayText}
+              {startTypewriter && <span className="typewriter-cursor">|</span>}
+            </span>
+          </div>
+          {displayText.toLowerCase().includes("backend") && (
+            <span 
+              style={{
+                fontSize: 'clamp(0.8rem, 2vw, 1.0rem)',
+                color: '#a855f7',
+                fontWeight: 600,
+                fontFamily: 'monospace',
+                marginTop: '4px',
+                letterSpacing: '0.05em',
+                textShadow: '0 0 6px rgba(168,85,247,0.4)',
+              }}
+            >
+              (using AI)
+            </span>
+          )}
         </motion.div>
 
         {/* Description paragraph */}

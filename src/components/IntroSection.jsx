@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import AstronautToFounder from './AstronautToFounder';
 
 const ROLES = ["Jr. AI/ML Engineer", "Frontend Developer", "Jr. FastAPI Backend"];
 
@@ -134,67 +134,9 @@ export default function IntroSection({ isArrived }) {
           maxWidth: '850px',
         }}
       >
-        {/* Animated Badge */}
-        <motion.div
-          variants={badgeVariants}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-            background: 'rgba(6, 182, 212, 0.1)',
-            border: '1px solid rgba(6, 182, 212, 0.3)',
-            padding: '8px 16px',
-            borderRadius: '30px',
-            color: '#22d3ee',
-            fontSize: '0.9rem',
-            fontWeight: 600,
-          }}
-        >
-          <Sparkles size={16} /> Coordinate Uplink Live
-        </motion.div>
-
-        {/* Holographic Silhouette Box */}
-        <motion.div
-          variants={silhouetteVariants}
-          style={{
-            position: 'relative',
-            width: 'clamp(120px, 25vw, 180px)',
-            height: 'clamp(120px, 25vw, 180px)',
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(6, 182, 212, 0.05) 70%)',
-            border: '1px solid rgba(6, 182, 212, 0.25)',
-            boxShadow: '0 0 20px rgba(6, 182, 212, 0.15)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            overflow: 'hidden',
-          }}
-        >
-          {/* Hologram Profile Photo */}
-          <img 
-            src="/assets/face.png" 
-            alt="Profile Avatar"
-            style={{ 
-              width: '82%', 
-              height: '82%', 
-              borderRadius: '50%',
-              objectFit: 'cover', 
-              filter: 'drop-shadow(0 0 10px rgba(6,182,212,0.6))',
-              background: 'rgba(5, 5, 20, 0.8)'
-            }} 
-          />
-
-          {/* Glowing HUD Dashed Ring */}
-          <div
-            style={{
-              position: 'absolute',
-              width: '100%',
-              height: '100%',
-              border: '2px dashed rgba(139, 92, 246, 0.3)',
-              borderRadius: '50%',
-              animation: 'spinSlow 15s linear infinite',
-            }}
-          />
+        {/* Astronaut to Founder Interactive Portal */}
+        <motion.div variants={silhouetteVariants}>
+          <AstronautToFounder />
         </motion.div>
 
         {/* Name Title card */}

@@ -1668,14 +1668,14 @@ export default function SpaceCanvas({
   const textures = useMemo(() => {
     const loader = new THREE.TextureLoader();
     return {
-      cyberpunk: loader.load('/assets/cyberpunk_planet.png'),
-      ai: loader.load('/assets/ai_planet.png'),
-      ringed: loader.load('/assets/ringed_planet.png'),
-      lava: loader.load('/assets/lava_planet.png'),
-      ice: loader.load('/assets/ice_planet.png'),
-      ocean: loader.load('/assets/ocean_planet.png'),
-      gas: loader.load('/assets/gas_planet.png'),
-      crystal: loader.load('/assets/crystal_planet.png'),
+      cyberpunk: loader.load('./assets/cyberpunk_planet.png'),
+      ai: loader.load('./assets/ai_planet.png'),
+      ringed: loader.load('./assets/ringed_planet.png'),
+      lava: loader.load('./assets/lava_planet.png'),
+      ice: loader.load('./assets/ice_planet.png'),
+      ocean: loader.load('./assets/ocean_planet.png'),
+      gas: loader.load('./assets/gas_planet.png'),
+      crystal: loader.load('./assets/crystal_planet.png'),
     };
   }, []);
 

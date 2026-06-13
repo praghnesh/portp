@@ -17,8 +17,8 @@ export default function AstronautToFounder() {
     };
 
     Promise.all([
-      preloadImage('/assets/astronaut.jpg'),
-      preloadImage('/assets/founder.png'),
+      preloadImage('./assets/astronaut.jpg'),
+      preloadImage('./assets/founder.png'),
     ])
       .then(() => setIsPreloaded(true))
       .catch((err) => {
@@ -139,7 +139,7 @@ export default function AstronautToFounder() {
               {isHovered ? (
                 <motion.img
                   key="founder"
-                  src="/assets/founder.png"
+                  src="./assets/founder.png"
                   initial={{ opacity: 0, scale: 1.15 }}
                   animate={{
                     opacity: 1,
@@ -165,7 +165,7 @@ export default function AstronautToFounder() {
               ) : (
                 <motion.img
                   key="astronaut"
-                  src="/assets/astronaut.jpg"
+                  src="./assets/astronaut.jpg"
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{
                     opacity: 1,

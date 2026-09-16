@@ -13,11 +13,12 @@ import './App.css';
 
 const SKILLS_LIST = [
   { id: 'frontend', name: 'Frontend', level: 'Expert', projects: 25, tech: ['React', 'HTML', 'CSS', 'JavaScript', 'TypeScript', 'Bootstrap', 'Tailwind', 'GSAP', 'Framer Motion'], desc: 'Interactive visual interfaces, vector transitions, and responsive state modules.', color: '#06b6d4', orbitIndex: 0 },
-  { id: 'backend', name: 'Backend', level: 'Advanced', projects: 18, tech: ['Python', 'FastAPI', 'REST APIs', 'WebSockets', 'JWT', 'Auth'], desc: 'High-concurrency servers, JWT authentication gates, API routing, and webhooks.', color: '#ec4899', orbitIndex: 1 },
-  { id: 'database', name: 'Database', level: 'Expert', projects: 15, tech: ['SQL', 'PostgreSQL', 'MySQL', 'MongoDB', 'Indexing', 'Optimization'], desc: 'Optimized relational database schemas, high-speed document indexing, and cluster queries.', color: '#fbbf24', orbitIndex: 2 },
-  { id: 'ai', name: 'AI/ML', level: 'Advanced', projects: 12, tech: ['Machine Learning', 'Deep Learning', 'Neural Networks', 'TensorFlow', 'Scikit-learn', 'CNN', 'RNN', 'OpenCV', 'NLP', 'AIML Algorithms'], desc: 'Neural network vectors, model layers, statistical regression, and data cleaning.', color: '#10b981', orbitIndex: 3 },
-  { id: 'deployment', name: 'Deployment', level: 'Advanced', projects: 10, tech: ['Git', 'GitHub', 'CI/CD', 'GitHub Actions', 'Vercel', 'Serverless'], desc: 'Automated compile and test flows and container registries.', color: '#a855f7', orbitIndex: 4 },
-  { id: 'analytics', name: 'Data Analytics', level: 'Advanced', projects: 14, tech: ['Excel', 'NumPy', 'Pandas', 'Matplotlib', 'Seaborn'], desc: 'Statistical analysis engines, data cleaning pipelines, and visual chart plots.', color: '#38bdf8', orbitIndex: 5 }
+  { id: 'mobile', name: 'Mobile App Dev', level: 'Advanced', projects: 16, tech: ['React Native', 'Expo', 'iOS & Android', 'Cross-Platform', 'Mobile UI/UX', 'Native Bridges'], desc: 'Cross-platform mobile apps built with React Native, smooth gesture animations, and native device feature integration.', color: '#6366f1', orbitIndex: 1 },
+  { id: 'backend', name: 'Backend', level: 'Advanced', projects: 18, tech: ['Python', 'FastAPI', 'REST APIs', 'WebSockets', 'JWT', 'Auth'], desc: 'High-concurrency servers, JWT authentication gates, API routing, and webhooks.', color: '#ec4899', orbitIndex: 2 },
+  { id: 'database', name: 'Database', level: 'Expert', projects: 15, tech: ['SQL', 'PostgreSQL', 'MySQL', 'MongoDB', 'Indexing', 'Optimization'], desc: 'Optimized relational database schemas, high-speed document indexing, and cluster queries.', color: '#fbbf24', orbitIndex: 3 },
+  { id: 'ai', name: 'AI/ML', level: 'Advanced', projects: 12, tech: ['Machine Learning', 'Deep Learning', 'Neural Networks', 'TensorFlow', 'Scikit-learn', 'CNN', 'RNN', 'OpenCV', 'NLP', 'AIML Algorithms'], desc: 'Neural network vectors, model layers, statistical regression, and data cleaning.', color: '#10b981', orbitIndex: 4 },
+  { id: 'deployment', name: 'Deployment', level: 'Advanced', projects: 10, tech: ['Git', 'GitHub', 'CI/CD', 'GitHub Actions', 'Vercel', 'Serverless'], desc: 'Automated compile and test flows and container registries.', color: '#a855f7', orbitIndex: 5 },
+  { id: 'analytics', name: 'Data Analytics', level: 'Advanced', projects: 14, tech: ['Excel', 'NumPy', 'Pandas', 'Matplotlib', 'Seaborn'], desc: 'Statistical analysis engines, data cleaning pipelines, and visual chart plots.', color: '#38bdf8', orbitIndex: 6 }
 ];
 
 const NAV_ITEMS = [

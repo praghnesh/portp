@@ -7,87 +7,105 @@ import DomeGallery from './DomeGallery/DomeGallery';
 // A. PROCEDURAL SVG CARD GENERATOR (DATA URIS)
 // ============================================================================
 function getSvgIcon(iconType, color) {
-  if (iconType === 'car') {
+  if (iconType === 'taxi') {
     return `
-      <path d="M140 210 L160 170 L240 170 L260 210 H280 V240 H120 V210 Z M150 240 V255 H170 V240 Z M230 240 V255 H250 V240 Z" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-      <circle cx="160" cy="225" r="8" fill="${color}" />
-      <circle cx="240" cy="225" r="8" fill="${color}" />
+      <rect x="170" y="130" width="60" height="24" rx="5" fill="${color}" />
+      <text x="200" y="147" font-family="sans-serif" font-size="12" font-weight="900" fill="#050515" text-anchor="middle">TAXI</text>
+      <path d="M130 205 L155 162 H245 L270 205 H285 V235 C285 240 280 245 275 245 H125 C120 245 115 240 115 235 V205 Z" fill="${color}" opacity="0.25" stroke="${color}" stroke-width="5" stroke-linejoin="round" />
+      <path d="M158 170 H242 L258 200 H142 Z" fill="${color}" opacity="0.65" stroke="${color}" stroke-width="2" />
+      <circle cx="135" cy="220" r="6" fill="#ffffff" />
+      <circle cx="265" cy="220" r="6" fill="#ffffff" />
+      <circle cx="155" cy="245" r="10" fill="#050515" stroke="${color}" stroke-width="4" />
+      <circle cx="245" cy="245" r="10" fill="#050515" stroke="${color}" stroke-width="4" />
+    `;
+  } else if (iconType === 'fastcar') {
+    return `
+      <line x1="85" y1="180" x2="115" y2="180" stroke="${color}" stroke-width="4" stroke-linecap="round" opacity="0.6" />
+      <line x1="75" y1="205" x2="105" y2="205" stroke="${color}" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+      <line x1="90" y1="230" x2="120" y2="230" stroke="${color}" stroke-width="4" stroke-linecap="round" opacity="0.5" />
+      <path d="M115 210 C130 178, 160 158, 210 158 C258 158, 275 188, 295 198 H308 V224 H115 Z" fill="${color}" opacity="0.3" stroke="${color}" stroke-width="5" stroke-linejoin="round" />
+      <path d="M168 166 H228 L255 196 H142 Z" fill="${color}" opacity="0.75" />
+      <circle cx="155" cy="224" r="12" fill="#050515" stroke="${color}" stroke-width="4" />
+      <circle cx="155" cy="224" r="4" fill="${color}" />
+      <circle cx="268" cy="224" r="12" fill="#050515" stroke="${color}" stroke-width="4" />
+      <circle cx="268" cy="224" r="4" fill="${color}" />
+    `;
+  } else if (iconType === 'wholesale') {
+    return `
+      <rect x="135" y="125" width="130" height="140" rx="10" fill="${color}" opacity="0.2" stroke="${color}" stroke-width="4" />
+      <line x1="155" y1="150" x2="245" y2="150" stroke="${color}" stroke-width="5" stroke-linecap="round" />
+      <line x1="155" y1="170" x2="225" y2="170" stroke="${color}" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+      <line x1="155" y1="190" x2="235" y2="190" stroke="${color}" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+      <path d="M170 200 L210 180 L250 200 L210 220 Z" fill="${color}" opacity="0.9" />
+      <path d="M170 200 V240 L210 260 V220 Z" fill="${color}" opacity="0.7" stroke="${color}" stroke-width="2" />
+      <path d="M250 200 V240 L210 260 V220 Z" fill="${color}" opacity="0.5" stroke="${color}" stroke-width="2" />
     `;
   } else if (iconType === 'cart') {
     return `
-      <path d="M130 150 H160 L180 230 H250 L270 170 H175" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-      <circle cx="190" cy="255" r="8" fill="${color}" />
-      <circle cx="240" cy="255" r="8" fill="${color}" />
+      <path d="M125 150 H160 L180 230 H255 L275 170 H175" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="190" cy="255" r="10" fill="${color}" />
+      <circle cx="245" cy="255" r="10" fill="${color}" />
     `;
   } else if (iconType === 'globe') {
     return `
-      <circle cx="200" cy="200" r="40" fill="none" stroke="${color}" stroke-width="6" />
-      <ellipse cx="200" cy="200" rx="40" ry="16" fill="none" stroke="${color}" stroke-width="4" />
-      <ellipse cx="200" cy="200" rx="16" ry="40" fill="none" stroke="${color}" stroke-width="4" />
+      <circle cx="200" cy="195" r="42" fill="none" stroke="${color}" stroke-width="6" />
+      <ellipse cx="200" cy="195" rx="42" ry="18" fill="none" stroke="${color}" stroke-width="4" />
+      <ellipse cx="200" cy="195" rx="18" ry="42" fill="none" stroke="${color}" stroke-width="4" />
     `;
   } else if (iconType === 'heart') {
     return `
-      <path d="M200 230 C160 190, 150 160, 175 145 C200 130, 200 170, 200 170 C200 170, 200 130, 225 145 C250 160, 240 190, 200 230 Z" fill="none" stroke="${color}" stroke-width="6" stroke-linejoin="round" />
+      <path d="M200 235 C155 190, 145 155, 175 140 C198 125, 200 165, 200 165 C200 165, 202 125, 225 140 C255 155, 245 190, 200 235 Z" fill="${color}" opacity="0.3" stroke="${color}" stroke-width="6" stroke-linejoin="round" />
     `;
   } else if (iconType === 'portfolio') {
     return `
-      <path d="M150 160 H250 V260 H150 Z M180 160 V145 H220 V160" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-      <line x1="170" y1="200" x2="230" y2="200" stroke="${color}" stroke-width="4" stroke-linecap="round" />
-      <line x1="170" y1="225" x2="210" y2="225" stroke="${color}" stroke-width="4" stroke-linecap="round" />
+      <path d="M145 160 H255 V255 H145 Z M175 160 V145 H225 V160" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      <line x1="165" y1="195" x2="235" y2="195" stroke="${color}" stroke-width="4" stroke-linecap="round" />
+      <line x1="165" y1="220" x2="215" y2="220" stroke="${color}" stroke-width="4" stroke-linecap="round" />
     `;
   } else if (iconType === 'terminal') {
     return `
-      <path d="M140 160 L175 200 L140 240 M190 230 H235" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="130" y="140" width="140" height="110" rx="12" fill="${color}" opacity="0.15" stroke="${color}" stroke-width="5" />
+      <path d="M150 170 L180 195 L150 220 M195 220 H240" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
     `;
   } else {
     return `
-      <path d="M150 170 L130 200 L150 230 M250 170 L270 200 L250 230 M180 240 L220 160" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" />
+      <circle cx="200" cy="195" r="40" fill="none" stroke="${color}" stroke-width="6" />
     `;
   }
 }
 
 function generateProjectThumbnail(title, subtitle, color, iconType) {
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 550" width="400" height="550">
-      <defs>
-        <linearGradient id="bgGrad_${title.replace(/\s+/g, '')}" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#050515" />
-          <stop offset="100%" stop-color="#0e0c25" />
-        </linearGradient>
-        <linearGradient id="neonGrad_${title.replace(/\s+/g, '')}" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="${color}" />
-          <stop offset="100%" stop-color="#8b5cf6" />
-        </linearGradient>
-        <filter id="glow_${title.replace(/\s+/g, '')}" x="-25%" y="-25%" width="150%" height="150%">
-          <feGaussianBlur stdDeviation="8" result="blur" />
-          <feComposite in="SourceGraphic" in2="blur" operator="over" />
-        </filter>
-      </defs>
-      
-      <!-- Backplate -->
-      <rect width="100%" height="100%" fill="url(#bgGrad_${title.replace(/\s+/g, '')})" rx="30" />
-      <rect x="8" y="8" width="384" height="534" fill="none" stroke="url(#neonGrad_${title.replace(/\s+/g, '')})" stroke-width="2" rx="22" opacity="0.45"/>
-      
-      <!-- Focal Glow Circle -->
-      <circle cx="200" cy="200" r="75" fill="none" stroke="${color}" stroke-width="3" filter="url(#glow_${title.replace(/\s+/g, '')})" opacity="0.75"/>
-      <circle cx="200" cy="200" r="68" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="6,6" opacity="0.3"/>
-      
-      <!-- Icon -->
-      <g transform="translate(0, 0)">
-        ${getSvgIcon(iconType, color)}
-      </g>
-      
-      <!-- Title & Subtitle -->
-      <text x="200" y="375" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="-0.02em">${title}</text>
-      <text x="200" y="415" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="${color}" text-anchor="middle" letter-spacing="0.12em">${subtitle.toUpperCase()}</text>
-      
-      <!-- UI Accents -->
-      <rect x="60" y="465" width="280" height="3" fill="#ffffff" opacity="0.06" rx="1.5"/>
-      <rect x="115" y="482" width="170" height="26" fill="none" stroke="url(#neonGrad_${title.replace(/\s+/g, '')})" stroke-width="1.5" rx="13"/>
-      <text x="200" y="499" font-family="monospace" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" opacity="0.75" letter-spacing="0.05em">SPECIFICATIONS</text>
-    </svg>
-  `;
-  return `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svg)))}`;
+  const safeId = title.replace(/[^a-zA-Z0-9]/g, '');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 550" width="400" height="550">
+    <defs>
+      <linearGradient id="bgGrad_${safeId}" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#050518" />
+        <stop offset="100%" stop-color="#0f0c2a" />
+      </linearGradient>
+      <linearGradient id="neonGrad_${safeId}" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="${color}" />
+        <stop offset="100%" stop-color="#8b5cf6" />
+      </linearGradient>
+      <filter id="glow_${safeId}" x="-25%" y="-25%" width="150%" height="150%">
+        <feGaussianBlur stdDeviation="8" result="blur" />
+        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+      </filter>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#bgGrad_${safeId})" rx="32" />
+    <rect x="8" y="8" width="384" height="534" fill="none" stroke="url(#neonGrad_${safeId})" stroke-width="2.5" rx="24" opacity="0.6"/>
+    <circle cx="200" cy="195" r="78" fill="none" stroke="${color}" stroke-width="3.5" filter="url(#glow_${safeId})" opacity="0.85"/>
+    <circle cx="200" cy="195" r="70" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="6,6" opacity="0.35"/>
+    <g transform="translate(0, 0)">
+      ${getSvgIcon(iconType, color)}
+    </g>
+    <text x="200" y="365" font-family="system-ui, -apple-system, sans-serif" font-size="27" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="-0.02em">${title}</text>
+    <text x="200" y="405" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="${color}" text-anchor="middle" letter-spacing="0.12em">${subtitle.toUpperCase()}</text>
+    <rect x="60" y="455" width="280" height="3" fill="#ffffff" opacity="0.08" rx="1.5"/>
+    <rect x="115" y="475" width="170" height="28" fill="none" stroke="url(#neonGrad_${safeId})" stroke-width="1.5" rx="14"/>
+    <text x="200" y="493" font-family="monospace" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" opacity="0.8" letter-spacing="0.06em">SPECIFICATIONS</text>
+  </svg>`;
+
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
 // ============================================================================
@@ -98,7 +116,7 @@ const PROJECTS_LIST = [
     name: "Fast Car Travels",
     subtitle: "Cab & Travel Booking",
     url: "https://fastcartravels.in/",
-    icon: "car",
+    icon: "fastcar",
     color: "#06b6d4",
     isOnline: true,
     desc: "A premium online travel booking and cab coordination web application customized for packages, rental schemes, and tourist itineraries.",
@@ -115,14 +133,14 @@ const PROJECTS_LIST = [
     features: ["Product category grids", "Interactive cart state memory", "WhatsApp cart dispatch gateways", "SEO schema markup optimization"]
   },
   {
-    name: "NRK Travels",
-    subtitle: "Travel Agency System",
-    url: "https://nrk-travels-lake.vercel.app/",
-    icon: "globe",
+    name: "Vizag Taxi",
+    subtitle: "Taxi & Cab Booking",
+    url: "https://www.vizagtaxi.com/",
+    icon: "taxi",
     color: "#10b981",
     isOnline: true,
-    desc: "Modern package coordination and tourism booking portal with dynamic contact gates. Currently in the final development launch phase.",
-    features: ["Dynamic package cards", "Interactive route planning guides", "Direct query submissions", "High-performance asset compression"]
+    desc: "Modern cab booking and tourism travel portal for Vizag taxi services, offering instant route queries and seamless package coordination.",
+    features: ["Instant cab booking dispatch", "Interactive route planning guides", "Direct query submissions", "High-performance asset compression"]
   },
   {
     name: "By Shree",
@@ -158,7 +176,7 @@ const PROJECTS_LIST = [
     name: "Vizag VIP Cabs",
     subtitle: "Premium Cab Hire",
     url: "https://www.vizagvipcabs.in/",
-    icon: "car",
+    icon: "taxi",
     color: "#06b6d4",
     isOnline: true,
     desc: "Luxury cab reservation coordinate deck customized for VIP airport pick-ups, corporate travel leases, and outstation trips.",
@@ -195,7 +213,7 @@ const PROJECTS_LIST = [
   {
     name: "Wholesale Billing",
     subtitle: "Wholesale & B2B GST",
-    icon: "terminal",
+    icon: "wholesale",
     color: "#10b981",
     isOnline: false,
     desc: "Offline B2B wholesale accounting and invoicing software featuring automatic GST invoice calculations, client ledgers, and credit limits management.",
@@ -255,18 +273,18 @@ export default function ProjectsSection({ isArrived }) {
 
   const titleVariants = {
     hidden: { opacity: 0, y: -20 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { duration: 0.6, ease: 'easeOut' } 
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: 'easeOut' }
     }
   };
 
   const subtitleVariants = {
     hidden: { opacity: 0 },
-    visible: { 
-      opacity: 1, 
-      transition: { duration: 0.6, delay: 0.25, ease: 'easeOut' } 
+    visible: {
+      opacity: 1,
+      transition: { duration: 0.6, delay: 0.25, ease: 'easeOut' }
     }
   };
 
@@ -287,8 +305,8 @@ export default function ProjectsSection({ isArrived }) {
       <div
         style={{
           position: 'absolute',
-          top: isMobile ? '60px' : '80px',
-          zIndex: 15,
+          top: isMobile ? '20px' : '36px',
+          zIndex: 40,
           textAlign: 'center',
           pointerEvents: 'none',
           padding: '0 16px',
@@ -296,47 +314,61 @@ export default function ProjectsSection({ isArrived }) {
           boxSizing: 'border-box'
         }}
       >
-        <motion.h2
-          variants={titleVariants}
-          initial="hidden"
-          animate="visible"
+        <div
           style={{
-            fontSize: isMobile ? 'clamp(1.1rem, 5vw, 1.6rem)' : 'clamp(1.6rem, 3.5vw, 2.8rem)',
-            fontWeight: 800,
-            fontFamily: 'var(--font-heading)',
-            marginBottom: '4px',
-            color: '#f8fafc',
-            textShadow: '0 0 15px rgba(6, 182, 212, 0.4)'
+            display: 'inline-flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            background: 'rgba(3, 3, 13, 0.85)',
+            border: '1px solid rgba(6, 182, 212, 0.3)',
+            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(6, 182, 212, 0.1)',
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
+            borderRadius: '24px',
+            padding: isMobile ? '8px 20px' : '12px 32px',
           }}
         >
-          Project <span className="cyan-purple-gradient">Universe</span>
-        </motion.h2>
-        {!isMobile && (
-          <motion.p
-            variants={subtitleVariants}
+          <motion.h2
+            variants={titleVariants}
             initial="hidden"
             animate="visible"
             style={{
-              color: 'var(--text-secondary)',
-              fontSize: 'clamp(0.8rem, 1.8vw, 0.95rem)',
-              maxWidth: '500px',
-              margin: '0 auto',
-              lineHeight: 1.3
+              fontSize: isMobile ? 'clamp(1.1rem, 5vw, 1.5rem)' : 'clamp(1.5rem, 3vw, 2.2rem)',
+              fontWeight: 800,
+              fontFamily: 'var(--font-heading)',
+              margin: 0,
+              color: '#f8fafc',
+              textShadow: '0 0 15px rgba(6, 182, 212, 0.4)'
             }}
           >
-            Drag the dome to spin the gallery. Tap any tile to view project specs.
-          </motion.p>
-        )}
-        {isMobile && (
-          <motion.p
-            variants={subtitleVariants}
-            initial="hidden"
-            animate="visible"
-            style={{ color: 'var(--text-secondary)', fontSize: '0.72rem', lineHeight: 1.3, opacity: 0.8 }}
-          >
-            Drag to spin · Tap a tile to open
-          </motion.p>
-        )}
+            Project <span className="cyan-purple-gradient">Universe</span>
+          </motion.h2>
+          {!isMobile && (
+            <motion.p
+              variants={subtitleVariants}
+              initial="hidden"
+              animate="visible"
+              style={{
+                color: 'var(--text-secondary)',
+                fontSize: '0.85rem',
+                margin: '4px 0 0',
+                lineHeight: 1.3
+              }}
+            >
+              Drag the dome to spin the gallery. Tap any tile to view project specs.
+            </motion.p>
+          )}
+          {isMobile && (
+            <motion.p
+              variants={subtitleVariants}
+              initial="hidden"
+              animate="visible"
+              style={{ color: 'var(--text-secondary)', fontSize: '0.7rem', margin: '2px 0 0', opacity: 0.8 }}
+            >
+              Drag to spin · Tap a tile to open
+            </motion.p>
+          )}
+        </div>
       </div>
 
       {/* Dome Gallery Core Wrapper */}
@@ -414,7 +446,7 @@ export default function ProjectsSection({ isArrived }) {
 
           {/* Scroll dot indicator */}
           <div style={{ display: 'flex', gap: '6px', pointerEvents: 'none' }}>
-            {['Profile','Skills','Projects','Contact'].map((s, i) => (
+            {['Profile', 'Skills', 'Projects', 'Contact'].map((s, i) => (
               <div key={s} style={{
                 width: i === 2 ? '20px' : '7px',
                 height: '7px',

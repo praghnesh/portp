@@ -8,7 +8,7 @@ const CITIES_DATA = {
     description: "Travel booking platforms and cab coordination engines.",
     color: "#06b6d4",
     projects: [
-      { name: "NRK Travels", url: "https://nrk-travels-lake.vercel.app/", desc: "Travel booking platform with booking management and WhatsApp integration.", status: "Active" },
+      { name: "Vizag Taxi", url: "https://www.vizagtaxi.com/", desc: "Vizag taxi and cab booking platform with instant route management.", status: "Active" },
       { name: "Fast Car Travels", url: "https://fastcartravels.in/", desc: "Travel and cab booking platform.", status: "Active" },
       { name: "Vizag VIP Cabs", url: "https://www.vizagvipcabs.in/", desc: "Premium cab booking services database.", status: "Active" }
     ]

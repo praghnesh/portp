@@ -29,12 +29,12 @@ export default function MouseFollower() {
 
     const draw = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
+
       // Update and draw trail points
       points.forEach((point, i) => {
         point.age += 1;
         const life = 1 - point.age / maxPoints;
-        
+
         if (life <= 0) {
           return;
         }

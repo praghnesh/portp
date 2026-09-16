@@ -6,7 +6,7 @@ import { ArrowUpRight, Play, ExternalLink, Calendar } from 'lucide-react';
 const ProjectThumbnail = ({ name }) => {
   const getTheme = () => {
     switch (name) {
-      case 'NRK Travels':
+      case 'Vizag Taxi':
         return {
           grad: 'linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)',
           accent: '#60a5fa',
@@ -183,8 +183,8 @@ export default function ProjectCard({ project, onClick }) {
   // Define tech tags based on project name for completeness
   const getTechStack = (name) => {
     switch (name) {
-      case 'NRK Travels':
-        return ['React', 'Next.js', 'WhatsApp API', 'TailwindCSS', 'Vercel'];
+      case 'Vizag Taxi':
+        return ['React', 'Taxi Booking Engine', 'WhatsApp API', 'TailwindCSS', 'SEO'];
       case 'Fast Car Travels':
         return ['React', 'Vite', 'Google Maps API', 'CSS Modules', 'Node.js'];
       case 'Devi Sri Dry Fruits':
@@ -267,7 +267,7 @@ export default function ProjectCard({ project, onClick }) {
     }
   };
 
-  const isInDevelopment = project.status || project.name === 'NRK Travels';
+  const isInDevelopment = project.status;
 
   return (
     <div

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import AstronautToFounder from './AstronautToFounder';
 
-const ROLES = ["Jr. AI/ML Engineer", "Frontend Developer", "Jr. FastAPI Backend"];
+const ROLES = ["Jr. AI/ML Engineer", "Frontend Developer", "Mobile App Developer (React Native)", "Jr. FastAPI Backend"];
 
 export default function IntroSection({ isArrived }) {
   if (!isArrived) return null;

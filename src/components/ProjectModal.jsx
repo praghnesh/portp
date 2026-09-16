@@ -24,7 +24,7 @@ export default function ProjectModal({ project, onClose }) {
   // Custom features lists depending on project name to build deep content
   const getProjectDetails = (name) => {
     switch (name) {
-      case 'NRK Travels':
+      case 'Vizag Taxi':
         return {
           features: [
             "Seamless ticket booking interface with real-time seat tracking.",

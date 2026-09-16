@@ -46,7 +46,7 @@ export default function Loader3D({ onComplete }) {
 
       if (currentPercent >= 100) {
         clearInterval(interval);
-        
+
         // 3. Zoom-in and Fade-out transition
         gsap.to(containerRef.current, {
           opacity: 0,
@@ -61,12 +61,12 @@ export default function Loader3D({ onComplete }) {
 
     // 4. GSAP Title Intro Animations (Netflix/Interstellar Style)
     // Dark starts first, then title fades in slowly with wide tracking
-    gsap.fromTo(titleRef.current, 
+    gsap.fromTo(titleRef.current,
       { opacity: 0, letterSpacing: '0.1em', filter: 'blur(10px)' },
       { opacity: 1, letterSpacing: '0.4em', filter: 'blur(0px)', duration: 3.5, delay: 2.2, ease: 'power2.out' }
     );
 
-    gsap.fromTo(subtitleRef.current, 
+    gsap.fromTo(subtitleRef.current,
       { opacity: 0, y: 15 },
       { opacity: 0.8, y: 0, duration: 2.0, delay: 4.0, ease: 'power3.out' }
     );
@@ -104,7 +104,7 @@ export default function Loader3D({ onComplete }) {
       }}
     >
       {/* Implied Soundwave Grid UI */}
-      <div 
+      <div
         style={{
           position: 'absolute',
           top: 0,

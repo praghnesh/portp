@@ -86,7 +86,7 @@ const generateLanyardFront = () => {
       </g>
     </svg>
   `;
-  return `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svg)))}`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 };
 
 const generateLanyardBack = () => {
@@ -155,7 +155,7 @@ const generateLanyardBack = () => {
       <text x="200" y="538" font-family="monospace" font-size="9" fill="#ffffff" text-anchor="middle" opacity="0.6">UPLINK FREQUENCY ENCRYPTED</text>
     </svg>
   `;
-  return `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svg)))}`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 };
 
 

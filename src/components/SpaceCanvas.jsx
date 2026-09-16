@@ -103,6 +103,27 @@ function createSkillNodeTexture(name, color) {
     ctx.moveTo(25, -45); ctx.lineTo(65, 0); ctx.lineTo(25, 45);
     ctx.moveTo(15, -55); ctx.lineTo(-15, 55);
     ctx.stroke(); ctx.restore();
+  } else if (sName.includes('mobile') || sName.includes('app')) {
+    ctx.save(); ctx.translate(128, 128); ctx.beginPath();
+    ctx.rect(-30, -52, 60, 104);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.rect(-22, -40, 44, 78);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, -46, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.ellipse(0, -1, 13, 5, Math.PI / 4, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(0, -1, 13, 5, -Math.PI / 4, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, -1, 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
   } else if (sName.includes('backend')) {
     ctx.save(); ctx.translate(128, 128); ctx.beginPath();
     ctx.rect(-40, -40, 80, 80); ctx.stroke();
@@ -207,9 +228,9 @@ function BackgroundPlanet({ type, position, scale = 1.0, rotSpeed = 0.03, textur
         <meshStandardMaterial
           color={
             type === 'ice' ? '#38bdf8' :
-            type === 'ocean' ? '#22d3ee' :
-            type === 'gas' ? '#c084fc' :
-            '#f43f5e'
+              type === 'ocean' ? '#22d3ee' :
+                type === 'gas' ? '#c084fc' :
+                  '#f43f5e'
           }
           transparent
           opacity={0.12}
@@ -742,7 +763,7 @@ function SpaceCityPlanet({ scrollProgress, texture, cloudsTexture }) {
           <meshBasicMaterial color="#06b6d4" transparent opacity={0.25} side={THREE.DoubleSide} />
         </mesh>
       </group>
-      
+
       <OrbitingSatellite center={[0, 0.5, 8.5]} radius={2.2} speed={0.45} color="#06b6d4" />
       <pointLight color="#22d3ee" intensity={1.8} distance={6} position={[0, 2.5, 0.5]} />
     </group>
@@ -773,12 +794,12 @@ function BillboardNameBoard({ text, color, opacity = 1.0 }) {
 // ==========================================
 // F. SKILL NODE STAR
 // ==========================================
-function SkillNodeStar({ skill, index, orbitTimeRef, expProgressRef, exploded, onSelect, selectedSkill, hoveredSkill, setHoveredSkill }) {
+function SkillNodeStar({ skill, index, totalSkills = 6, orbitTimeRef, expProgressRef, exploded, onSelect, selectedSkill, hoveredSkill, setHoveredSkill }) {
   const groupRef = useRef();
   const emblemRef = useRef();
   const isMobileRef = useRef(typeof window !== 'undefined' && window.innerWidth < 768);
-  const sizeMul = isMobileRef.current ? 1.6 : 1.0;   
-  const orbitMul = isMobileRef.current ? 1.05 : 1.0;  
+  const sizeMul = isMobileRef.current ? 1.6 : 1.0;
+  const orbitMul = isMobileRef.current ? 1.05 : 1.0;
 
   const skillTexture = useMemo(() => createSkillNodeTexture(skill.name, skill.color), [skill.name, skill.color]);
 
@@ -791,7 +812,8 @@ function SkillNodeStar({ skill, index, orbitTimeRef, expProgressRef, exploded, o
       const expProgress = expProgressRef.current;
       const orbitTime = orbitTimeRef.current;
 
-      const angle = orbitTime + index * (Math.PI * 2 / 6);
+      const total = totalSkills || 6;
+      const angle = orbitTime + index * (Math.PI * 2 / total);
       const xLocal = radX * Math.cos(angle);
       const zLocal = radZ * Math.sin(angle);
 
@@ -990,15 +1012,15 @@ function SkillsPlanetExploding({
     if (cloudsRef.current) {
       cloudsRef.current.rotation.y += delta * 0.11;
     }
-    
+
     if (wire1Ref.current) {
       wire1Ref.current.rotation.y -= delta * 0.25;
       wire1Ref.current.rotation.x += delta * 0.08;
-      
+
       const t = explosionTimeRef.current;
       const cageScale = exploded ? 1.0 + t * 4.2 : 1.0;
       const cageOp = exploded ? Math.max(0, 0.15 - t * 0.35) : 0.15;
-      
+
       wire1Ref.current.scale.set(cageScale, cageScale, cageScale);
       wire1Ref.current.material.opacity = cageOp;
       wire1Ref.current.visible = cageOp > 0;
@@ -1091,10 +1113,10 @@ function SkillsPlanetExploding({
   const planetScale = useMemo(() => {
     if (scrollProgress < 0.20) return 0.01;
     if (scrollProgress >= 0.20 && scrollProgress < 0.25) {
-      return 0.01 + (scrollProgress - 0.20) * 20; 
+      return 0.01 + (scrollProgress - 0.20) * 20;
     }
     if (scrollProgress >= 0.48) {
-      return Math.max(0.01, 1.0 - (scrollProgress - 0.48) * 10); 
+      return Math.max(0.01, 1.0 - (scrollProgress - 0.48) * 10);
     }
     return 1.0;
   }, [scrollProgress]);
@@ -1148,11 +1170,11 @@ function SkillsPlanetExploding({
       ))}
 
       {exploded && expProgressRef.current > 0.3 && (
-        <Line 
-          points={orbitPoints} 
-          color="#10b981" 
-          lineWidth={1.2} 
-          transparent 
+        <Line
+          points={orbitPoints}
+          color="#10b981"
+          lineWidth={1.2}
+          transparent
           opacity={0.32 * expProgressRef.current}
         />
       )}
@@ -1162,6 +1184,7 @@ function SkillsPlanetExploding({
           key={skill.id}
           skill={skill}
           index={index}
+          totalSkills={skillsList.length}
           orbitTimeRef={orbitTimeRef}
           expProgressRef={expProgressRef}
           exploded={exploded}
@@ -1198,10 +1221,10 @@ function ProjectsPlanet({ scrollProgress, texture, cloudsTexture }) {
   const boardOpacity = useMemo(() => {
     if (scrollProgress < 0.46) return 0;
     if (scrollProgress >= 0.46 && scrollProgress < 0.50) {
-      return (scrollProgress - 0.46) * 25; 
+      return (scrollProgress - 0.46) * 25;
     }
     if (scrollProgress >= 0.70) {
-      return Math.max(0, 1.0 - (scrollProgress - 0.70) * 15); 
+      return Math.max(0, 1.0 - (scrollProgress - 0.70) * 15);
     }
     return 1.0;
   }, [scrollProgress]);
@@ -1209,10 +1232,10 @@ function ProjectsPlanet({ scrollProgress, texture, cloudsTexture }) {
   const scale = useMemo(() => {
     if (scrollProgress < 0.42) return 0.01;
     if (scrollProgress >= 0.42 && scrollProgress < 0.50) {
-      return 0.01 + (scrollProgress - 0.42) * 12; 
+      return 0.01 + (scrollProgress - 0.42) * 12;
     }
     if (scrollProgress >= 0.70) {
-      return Math.max(0.01, 1.0 - (scrollProgress - 0.70) * 10); 
+      return Math.max(0.01, 1.0 - (scrollProgress - 0.70) * 10);
     }
     return 1.0;
   }, [scrollProgress]);
@@ -1222,7 +1245,7 @@ function ProjectsPlanet({ scrollProgress, texture, cloudsTexture }) {
   return (
     <group position={[3, -0.5, -80]} scale={[scale, scale, scale]}>
       {boardOpacity > 0 && (
-        <group position={[0, 2.0, 0.45]}>
+        <group position={[0, 3.8, 0.45]}>
           <BillboardNameBoard text="PROJECT PLANET" color="#f59e0b" opacity={boardOpacity} />
         </group>
       )}
@@ -1282,7 +1305,7 @@ function ContactPlanet({ scrollProgress, texture }) {
   const boardOpacity = useMemo(() => {
     if (scrollProgress < 0.70) return 0;
     if (scrollProgress >= 0.70 && scrollProgress < 0.75) {
-      return (scrollProgress - 0.70) * 20; 
+      return (scrollProgress - 0.70) * 20;
     }
     return 1.0;
   }, [scrollProgress]);
@@ -1290,7 +1313,7 @@ function ContactPlanet({ scrollProgress, texture }) {
   const scale = useMemo(() => {
     if (scrollProgress < 0.68) return 0.01;
     if (scrollProgress >= 0.68 && scrollProgress < 0.75) {
-      return 0.01 + (scrollProgress - 0.68) * 14; 
+      return 0.01 + (scrollProgress - 0.68) * 14;
     }
     return 1.0;
   }, [scrollProgress]);
@@ -1386,7 +1409,7 @@ function CinematicCameraRig({
     setScrollSpeed(speed);
 
     const p0 = [0, 0.2, isMobile ? 9.5 : 11.5];
-    const p1 = [-3, 1.25, isMobile ? -27.5 : -29.0]; 
+    const p1 = [-3, 1.25, isMobile ? -27.5 : -29.0];
     const p2 = [3, -0.2, isMobile ? -72.5 : -74.0];
     const p3 = [-1, 0.8, isMobile ? -117.5 : -119.0];
 
@@ -1472,17 +1495,17 @@ function CinematicCameraRig({
       }
     }
 
-    tempLookTarget.set(0, 0.5, 8.5); 
+    tempLookTarget.set(0, 0.5, 8.5);
     if (activeStarPos) {
       tempLookTarget.copy(activeStarPos);
     } else if (scrollProgress < 0.25) {
-      tempLookTarget.set(0, 0.5, 8.5); 
+      tempLookTarget.set(0, 0.5, 8.5);
     } else if (scrollProgress < 0.50) {
-      tempLookTarget.set(-3, 1, -35); 
+      tempLookTarget.set(-3, 1, -35);
     } else if (scrollProgress < 0.75) {
-      tempLookTarget.set(3, -0.5, -80); 
+      tempLookTarget.set(3, -0.5, -80);
     } else {
-      tempLookTarget.set(-1, 0.5, -125); 
+      tempLookTarget.set(-1, 0.5, -125);
     }
 
     currentLookAt.current.lerp(tempLookTarget, 0.045);
